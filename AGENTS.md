@@ -118,21 +118,6 @@ npx markdownlint-cli2 <file>
     reusable-workflow call can't read a workflow `env` var)
   - Dockerfile (ARG default)
 
-## Project Structure
-
-```text
-.
-├── Dockerfile              # Multi-stage Docker build
-├── test.json              # Test fixture for CI
-├── README.md              # Documentation
-├── .github/
-│   ├── workflows/
-│   │   └── docker-publish.yml    # CI/CD pipeline
-│   ├── dependabot.yml           # Dependency updates
-│   └── CODEOWNERS               # Repository ownership
-└── AGENTS.md             # This file
-```
-
 ## CI/CD Pipeline
 
 The GitHub Actions workflow (`docker-publish.yml`) calls the shared
