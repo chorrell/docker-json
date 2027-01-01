@@ -128,6 +128,11 @@ The GitHub Actions workflow (`docker-publish.yml`) calls the shared
 2. **Push job** (`docker / push`): on `main`, pushes to Docker Hub and GHCR and
    attests build provenance in both
 
+`dependabot-automerge.yml` merges the monthly `tooling` PR from Dependabot
+after the required checks pass, if every update is minor or patch. A
+maintainer merges the base image PR (`monthly-batch`) by hand, because an
+automatic merge does not start `docker-publish.yml`.
+
 ### Workflow Inputs
 
 | Input        | Value            | Description                    |

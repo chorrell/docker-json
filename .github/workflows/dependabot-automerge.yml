@@ -1,0 +1,22 @@
+---
+# Merges the monthly "tooling" PR from Dependabot (GitHub Actions and
+# pre-commit hooks) after the required checks pass, if every update is minor or
+# patch.
+#
+# A merge with GITHUB_TOKEN does not start docker-publish.yml. This is
+# acceptable because tooling updates do not change the image. Do not add the
+# monthly-batch group here, because its base image updates must start a publish.
+name: dependabot-automerge
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  dependabot-automerge:
+    permissions:
+      contents: write  # merge the PR
+      pull-requests: write  # enable auto-merge
+    uses: chorrell/workflows/.github/workflows/dependabot-automerge.yml@v1
